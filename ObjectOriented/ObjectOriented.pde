@@ -1,8 +1,6 @@
 //Assignment start
-PImage playerR;
-PImage playerL;
+PImage player;
 PImage[] runPose;
-PImage[] runPoseL;
 PImage slidePose;
 PImage jumpPose;
 PVector position;
@@ -11,17 +9,15 @@ PVector acceleration;
 int playerFrame;
 boolean goRight = false;
 boolean goLeft = false;
-boolean slideR;
-boolean slideL;
-boolean jump;
-boolean currentDirection = false;
-
+boolean slide;
+boolean jump = false;
+int direction = 1;
 
 void setup() {
   size(400, 400);
   imageMode(CENTER);
-  playerR = loadImage("idle.png");
-  playerL = loadImage("idleL.png");
+  player = loadImage("idle.png");
+  jumpPose = loadImage("jump.png");
   
   runPose = new PImage[6];
   runPose[0] = loadImage("run.png");
@@ -31,13 +27,6 @@ void setup() {
   runPose[4] = loadImage("run5.png");
   runPose[5] = loadImage("run6.png");
   
-  runPoseL = new PImage[6];
-  runPoseL[0] = loadImage("runL.png");
-  runPoseL[1] = loadImage("runL2.png");
-  runPoseL[2] = loadImage("runL3.png");
-  runPoseL[3] = loadImage("runL4.png");
-  runPoseL[4] = loadImage("runL5.png");
-  runPoseL[5] = loadImage("runL6.png");  
   position = new PVector(width/2, height/2); 
 }
 
@@ -48,42 +37,39 @@ void draw() {
     playerFrame = (playerFrame + 1) % runPose.length;
   }
   
-  if (goRight) {
-    image(runPose[playerFrame], width/2, height/2);
-  } else if (goLeft) {
-    image(runPoseL[playerFrame], width/2, height/2);
+  pushMatrix();
+  translate(position.x, position.y);
+  scale(direction, 1);
+  
+  if (goRight || goLeft) {
+    image(runPose[playerFrame], 0, 0);
+  } else if (jump) {
+    image(jumpPose, 0, 0);
   } else {
-    image(playerR, width/2, height/2);
+    image(player, 0, 0);
   }
+  
+  popMatrix();
 }
 
 void keyPressed() {
   if (key == 'd') {
     goRight = true;
+    direction = 1;
   }
   
   if (key == 'a') {
     goLeft = true;
+    direction = -1;
   }
   
-  if (key == 'd' + 's') {
-    slideR = true;
-  }
-  
-  if (key == 'a' + 's') {
-    slideL = true;
+  if (key == ' ') {
+    jump = true;
   }
 }
 
 void keyReleased() {
   goRight = false;
   goLeft = false;
-}
-
-void currentDirectionR() {
-  
-}
-
-void currentDirectionL() {
-  
+  jump = false;
 }
