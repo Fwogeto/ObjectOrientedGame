@@ -1,4 +1,7 @@
 //Assignment start
+float playerX;
+float playerY;
+PImage background;
 PImage player;
 PImage[] runPose;
 PImage slidePose;
@@ -14,7 +17,10 @@ boolean jump = false;
 int direction = 1;
 
 void setup() {
-  size(400, 400);
+  size(1000, 400);
+  background = loadImage("lab.png");
+  playerX = width/2;
+  playerY = 300;
   imageMode(CENTER);
   player = loadImage("idle.png");
   jumpPose = loadImage("jump.png");
@@ -27,14 +33,30 @@ void setup() {
   runPose[4] = loadImage("run5.png");
   runPose[5] = loadImage("run6.png");
   
-  position = new PVector(width/2, height/2); 
+  position = new PVector(playerX, playerY); 
+  velocity = new PVector(0, 0);
+  acceleration = new PVector(0, 1);
 }
 
 void draw() {
-  background(255);
+  image(background, width/2, height/2, width, height);
   
   if (frameCount % 5 == 0) {
     playerFrame = (playerFrame + 1) % runPose.length;
+  }
+  
+  if (goRight == true) {
+
+    velocity.x = 3;
+
+    position.add(velocity);
+    
+  } else if (goLeft == true) {
+    
+    velocity.x = -3;
+    
+    position.add(velocity);
+    
   }
   
   pushMatrix();
