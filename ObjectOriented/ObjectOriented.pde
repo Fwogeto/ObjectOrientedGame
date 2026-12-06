@@ -23,6 +23,8 @@ void setup() {
   imageMode(CENTER);
   player = loadImage("idle.png");
   
+  slidePose = loadImage("slide.png");
+  
   runPose = new PImage[6];
   runPose[0] = loadImage("run.png");
   runPose[1] = loadImage("run2.png");
@@ -48,11 +50,21 @@ void draw() {
 
     velocity.x = 3;
     position.add(velocity);
+    
   } else if (goLeft == true) {
     
     velocity.x = -3;
     position.add(velocity);
-  } 
+    
+  }  else if (slide == true && direction == 1) {
+    
+    velocity.x = 5;
+    position.add(velocity);
+  } else if (slide == true && direction == -1) {
+    
+    velocity.x = -5;
+    position.add(velocity);
+  }
   
   pushMatrix();
   translate(position.x, position.y);
@@ -60,6 +72,10 @@ void draw() {
   
   if (goRight || goLeft) {
     image(runPose[playerFrame], 0, 0);
+    
+  } else if (slide) {
+    image(slidePose, 0, 0);
+    
   } else {
     image(player, 0, 0);
   }
@@ -78,9 +94,16 @@ void keyPressed() {
     direction = -1;
   }
   
+  if (key == 's') {
+    slide = true;
+    goRight = false;
+    goLeft = false;
+  }
+  
 }
 
 void keyReleased() {
   goRight = false;
   goLeft = false;
+  slide = false;
 }
