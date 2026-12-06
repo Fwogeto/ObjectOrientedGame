@@ -21,15 +21,10 @@ void setup() {
   playerX = width/2;
   playerY = 300;
   imageMode(CENTER);
-<<<<<<< HEAD
-  playerR = loadImage("idle.png");
-  playerL = loadImage("idleL.png");
-=======
   player = loadImage("idle.png");
   
   slidePose = loadImage("slide.png");
   
->>>>>>> 297b06b57f3519f339663b52d8b53dc64d62107e
   runPose = new PImage[6];
   runPose[0] = loadImage("run.png");
   runPose[1] = loadImage("run2.png");
@@ -38,25 +33,9 @@ void setup() {
   runPose[4] = loadImage("run5.png");
   runPose[5] = loadImage("run6.png");
   
-<<<<<<< HEAD
-<<<<<<< HEAD
- 
-  runPoseL = new PImage[6];
-  
-  runPoseL[0] = loadImage("runL.png");
-  runPoseL[1] = loadImage("runL2.png");
-  runPoseL[2] = loadImage("runL3.png");
-  runPoseL[3] = loadImage("runL4.png");
-  runPoseL[4] = loadImage("runL5.png");
-  runPoseL[5] = loadImage("runL6.png");  
-=======
->>>>>>> 297b06b57f3519f339663b52d8b53dc64d62107e
-  position = new PVector(width/2, height/2); 
-=======
   position = new PVector(playerX, playerY); 
   velocity = new PVector(0, 0);
   acceleration = new PVector(0, 1);
->>>>>>> movement
 }
 
 void draw() {
@@ -66,15 +45,6 @@ void draw() {
     playerFrame = (playerFrame + 1) % runPose.length;
   }
   
-<<<<<<< HEAD
-<<<<<<< HEAD
-  if (goRight) {
-   
-    image(runPose[playerFrame], width/2, height/2);
-  } else if (goLeft) {
-    image(runPoseL[playerFrame], width/2, height/2);
-=======
-=======
 
   if (goRight == true) {
 
@@ -96,23 +66,16 @@ void draw() {
     position.add(velocity);
   }
   
->>>>>>> movement
   pushMatrix();
   translate(position.x, position.y);
   scale(direction, 1);
   
   if (goRight || goLeft) {
     image(runPose[playerFrame], 0, 0);
-<<<<<<< HEAD
-  } else if (jump) {
-    image(jumpPose, 0, 0);
->>>>>>> 297b06b57f3519f339663b52d8b53dc64d62107e
-=======
     
   } else if (slide) {
     image(slidePose, 0, 0);
     
->>>>>>> movement
   } else {
     image(player, 0, 0);
   }
