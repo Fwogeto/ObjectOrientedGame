@@ -22,7 +22,6 @@ void setup() {
   imageMode(CENTER);
   playerR = loadImage("idle.png");
   playerL = loadImage("idleL.png");
-  
   runPose = new PImage[6];
   runPose[0] = loadImage("run.png");
   runPose[1] = loadImage("run2.png");
@@ -31,7 +30,9 @@ void setup() {
   runPose[4] = loadImage("run5.png");
   runPose[5] = loadImage("run6.png");
   
+ 
   runPoseL = new PImage[6];
+  
   runPoseL[0] = loadImage("runL.png");
   runPoseL[1] = loadImage("runL2.png");
   runPoseL[2] = loadImage("runL3.png");
@@ -49,6 +50,7 @@ void draw() {
   }
   
   if (goRight) {
+   
     image(runPose[playerFrame], width/2, height/2);
   } else if (goLeft) {
     image(runPoseL[playerFrame], width/2, height/2);
