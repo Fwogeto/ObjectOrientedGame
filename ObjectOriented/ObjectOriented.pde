@@ -5,7 +5,6 @@ PImage background;
 PImage player;
 PImage[] runPose;
 PImage slidePose;
-PImage jumpPose;
 PVector position;
 PVector velocity;
 PVector acceleration;
@@ -23,7 +22,6 @@ void setup() {
   playerY = 300;
   imageMode(CENTER);
   player = loadImage("idle.png");
-  jumpPose = loadImage("jump.png");
   
   runPose = new PImage[6];
   runPose[0] = loadImage("run.png");
@@ -45,19 +43,16 @@ void draw() {
     playerFrame = (playerFrame + 1) % runPose.length;
   }
   
+
   if (goRight == true) {
 
     velocity.x = 3;
-
     position.add(velocity);
-    
   } else if (goLeft == true) {
     
     velocity.x = -3;
-    
     position.add(velocity);
-    
-  }
+  } 
   
   pushMatrix();
   translate(position.x, position.y);
@@ -65,8 +60,6 @@ void draw() {
   
   if (goRight || goLeft) {
     image(runPose[playerFrame], 0, 0);
-  } else if (jump) {
-    image(jumpPose, 0, 0);
   } else {
     image(player, 0, 0);
   }
@@ -85,13 +78,9 @@ void keyPressed() {
     direction = -1;
   }
   
-  if (key == ' ') {
-    jump = true;
-  }
 }
 
 void keyReleased() {
   goRight = false;
   goLeft = false;
-  jump = false;
 }
