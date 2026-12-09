@@ -16,6 +16,8 @@ boolean goLeft = false;
 boolean slide;
 boolean jump = false;
 int direction = 1;
+int playerHealth = 50;
+boolean alive = true;
 Enemy enemy;
 
 void setup() {
@@ -50,7 +52,6 @@ void draw() {
   if (frameCount % 5 == 0) {
     playerFrame = (playerFrame + 1) % runPose.length;
   }
-  
 
   if (goRight == true) {
 
@@ -72,25 +73,27 @@ void draw() {
     position.add(velocity);
   }
   
-  pushMatrix();
-  translate(position.x, position.y);
-  scale(direction, 1);
-  
-  if (goRight || goLeft) {
-    image(runPose[playerFrame], 0, 0);
+  if (alive == true) {
+    pushMatrix();
+    translate(position.x, position.y);
+    scale(direction, 1);
     
-  } else if (slide) {
-    image(slidePose, 0, 0);
+    if (goRight || goLeft) {
+      image(runPose[playerFrame], 0, 0);
+      
+    } else if (slide) {
+      image(slidePose, 0, 0);
+      
+    } else if (mousePressed) {
+      image(shootPose, 0, 0);
+      
+    } else {
+      image(player, 0, 0);
+      
+    }
     
-  } else if (mousePressed) {
-    image(shootPose, 0, 0);
-    
-  } else {
-    image(player, 0, 0);
-    
+    popMatrix();
   }
-  
-  popMatrix();
   
   for (int i = 0; i < bullets.size(); i++) {
     bullets.get(i).move();
@@ -100,7 +103,9 @@ void draw() {
   }
   
   enemy.display();
-  enemy.move(position);
+  if (alive) {
+    enemy.move(position);
+  }
 }
 
 void keyPressed() {
@@ -118,6 +123,10 @@ void keyPressed() {
     slide = true;
     goRight = false;
     goLeft = false;
+  }
+  
+  if (key == ' ') {
+    alive = !alive;
   }
   
 }
