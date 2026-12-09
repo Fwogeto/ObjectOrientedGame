@@ -100,6 +100,7 @@ void draw() {
   }
   
   enemy.display();
+  enemy.move(position);
 }
 
 void keyPressed() {
