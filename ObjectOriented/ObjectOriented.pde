@@ -2,6 +2,7 @@
 ArrayList<Projectile> bullets = new ArrayList<Projectile>();
 float playerX;
 float playerY;
+PImage shootPose;
 PImage background;
 PImage player;
 PImage[] runPose;
@@ -25,6 +26,8 @@ void setup() {
   player = loadImage("idle.png");
   
   slidePose = loadImage("slide.png");
+  
+  shootPose = loadImage("shoot.png");
   
   runPose = new PImage[6];
   runPose[0] = loadImage("run.png");
@@ -77,11 +80,20 @@ void draw() {
   } else if (slide) {
     image(slidePose, 0, 0);
     
+  } else if (mousePressed) {
+    image(shootPose, 0, 0);
+    
   } else {
     image(player, 0, 0);
+    
   }
   
   popMatrix();
+  
+  for (int i = 0; i < bullets.size(); i++) {
+    bullets.get(i).move();
+    bullets.get(i).display();
+  }
 }
 
 void keyPressed() {
@@ -107,4 +119,8 @@ void keyReleased() {
   goRight = false;
   goLeft = false;
   slide = false;
+}
+
+void mousePressed() {
+  bullets.add(new Projectile(position.x, position.y));
 }
