@@ -18,6 +18,7 @@ boolean jump = false;
 int direction = 1;
 int playerHealth = 50;
 boolean alive = true;
+boolean isPlaying = true;
 Enemy enemy;
 
 void setup() {
@@ -47,66 +48,71 @@ void setup() {
 }
 
 void draw() {
-  image(background, width/2, height/2, width, height);
+  if (isPlaying == true) {
+    image(background, width/2, height/2, width, height);
+    
+    if (frameCount % 5 == 0) {
+      playerFrame = (playerFrame + 1) % runPose.length;
+    }
   
-  if (frameCount % 5 == 0) {
-    playerFrame = (playerFrame + 1) % runPose.length;
-  }
-
-  if (goRight == true) {
-
-    velocity.x = 3;
-    position.add(velocity);
-    
-  } else if (goLeft == true) {
-    
-    velocity.x = -3;
-    position.add(velocity);
-    
-  }  else if (slide == true && direction == 1) {
-    
-    velocity.x = 5;
-    position.add(velocity);
-  } else if (slide == true && direction == -1) {
-    
-    velocity.x = -5;
-    position.add(velocity);
-  }
+    if (goRight == true) {
   
-  if (alive == true) {
-    pushMatrix();
-    translate(position.x, position.y);
-    scale(direction, 1);
-    
-    if (goRight || goLeft) {
-      image(runPose[playerFrame], 0, 0);
+      velocity.x = 3;
+      position.add(velocity);
       
-    } else if (slide) {
-      image(slidePose, 0, 0);
+    } else if (goLeft == true) {
       
-    } else if (mousePressed) {
-      image(shootPose, 0, 0);
+      velocity.x = -3;
+      position.add(velocity);
       
-    } else {
-      image(player, 0, 0);
+    }  else if (slide == true && direction == 1) {
       
+      velocity.x = 5;
+      position.add(velocity);
+    } else if (slide == true && direction == -1) {
+      
+      velocity.x = -5;
+      position.add(velocity);
     }
     
-    popMatrix();
-  }
-  
-  for (int i = 0; i < bullets.size(); i++) {
-    bullets.get(i).move();
-    if (bullets.get(i).alive == true) {
-      bullets.get(i).display();
+    if (alive == true) {
+      pushMatrix();
+      translate(position.x, position.y);
+      scale(direction, 1);
+      
+      if (goRight || goLeft) {
+        image(runPose[playerFrame], 0, 0);
+        
+      } else if (slide) {
+        image(slidePose, 0, 0);
+        
+      } else if (mousePressed) {
+        image(shootPose, 0, 0);
+        
+      } else {
+        image(player, 0, 0);
+        
+      }
+      
+      popMatrix();
     }
+    
+    for (int i = 0; i < bullets.size(); i++) {
+      bullets.get(i).move();
+      if (bullets.get(i).alive == true) {
+        bullets.get(i).display();
+      }
+    }
+    
+    enemy.display();
+    if (alive) {
+      enemy.move(position);
+    }
+  } else {
+    textSize(18);
+    text("PRESS THE SPACE BAR TO CONTINUE", width/2, height/2 + 50);
   }
-  
-  enemy.display();
-  if (alive) {
-    enemy.move(position);
-  }
-}
+} 
 
 void keyPressed() {
   if (key == 'd') {
@@ -126,7 +132,7 @@ void keyPressed() {
   }
   
   if (key == ' ') {
-    alive = !alive;
+    isPlaying = !isPlaying;
   }
   
 }
