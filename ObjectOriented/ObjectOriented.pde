@@ -92,7 +92,9 @@ void draw() {
   
   for (int i = 0; i < bullets.size(); i++) {
     bullets.get(i).move();
-    bullets.get(i).display();
+    if (bullets.get(i).alive == true) {
+      bullets.get(i).display();
+    }
   }
 }
 
