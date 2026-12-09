@@ -54,7 +54,11 @@ void draw() {
     if (frameCount % 5 == 0) {
       playerFrame = (playerFrame + 1) % runPose.length;
     }
-  
+    
+    if (playerHealth <= 0) {
+      alive = false;
+    }
+    
     if (goRight == true) {
   
       velocity.x = 3;
@@ -98,9 +102,12 @@ void draw() {
     }
     
     for (int i = 0; i < bullets.size(); i++) {
-      bullets.get(i).move();
-      if (bullets.get(i).alive == true) {
-        bullets.get(i).display();
+      if (bullets.get(i).bulletAlive == true) {
+        bullets.get(i).move(enemy.position);
+        
+        if (bullets.get(i).bulletAlive == true) {
+          bullets.get(i).display();
+        }
       }
     }
     

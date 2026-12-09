@@ -2,14 +2,15 @@ class Enemy {
   PVector velocity;
   PVector position;
   PImage skeleton;
-  int maxHealth = 30;
+  int skeletonHealth = 30;
   int skeletonDamage;
   int enemyDirection = 1;
+  boolean enemyAlive = true;
   
   Enemy (float x, float y) {
     position = new PVector(x, y);
     velocity = new PVector(0, 0);
-    alive = true;
+    enemyAlive = true;
     skeletonDamage = 50;
     skeleton = loadImage("skeleton-idle1.png");
   }
@@ -31,7 +32,6 @@ class Enemy {
     
     if (distance <= 20 && distance >= -20) {
       playerHealth = playerHealth - skeletonDamage;
-      alive = !alive;
     } 
     
   }
