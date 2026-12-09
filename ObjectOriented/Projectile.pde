@@ -1,6 +1,7 @@
 class Projectile {
   PVector velocity;
   PVector position;
+  int damage;
   boolean alive;
 
   
@@ -8,6 +9,7 @@ class Projectile {
     position = new PVector(x, y);
     velocity = new PVector(10 * direction, 0);
     alive = true;
+    damage = 10;
   }
   
   void move() {
