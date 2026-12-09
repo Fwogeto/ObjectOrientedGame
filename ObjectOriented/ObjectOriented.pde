@@ -16,6 +16,7 @@ boolean goLeft = false;
 boolean slide;
 boolean jump = false;
 int direction = 1;
+Enemy enemy;
 
 void setup() {
   size(1000, 400);
@@ -40,6 +41,7 @@ void setup() {
   position = new PVector(playerX, playerY); 
   velocity = new PVector(0, 0);
   acceleration = new PVector(0, 1);
+  enemy = new Enemy(random(0, 1000), 300);
 }
 
 void draw() {
@@ -96,6 +98,8 @@ void draw() {
       bullets.get(i).display();
     }
   }
+  
+  enemy.display();
 }
 
 void keyPressed() {

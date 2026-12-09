@@ -8,9 +8,17 @@ class Enemy {
   
   Enemy (float x, float y) {
     position = new PVector(x, y);
-    velocity = new PVector(5 * direction, 0);
+    velocity = new PVector(0, 0);
     alive = true;
     skeletonDamage = 10;
+    skeleton = loadImage("skeleton-idle1.png");
   }
   
+  void move(PVector playerPosition) {
+  }
+  
+  void display() {
+    imageMode(CENTER);
+    image(skeleton, position.x, position.y);
+  }
 }
