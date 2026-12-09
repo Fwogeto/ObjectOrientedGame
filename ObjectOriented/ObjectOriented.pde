@@ -1,4 +1,5 @@
 //Assignment start
+ArrayList<Projectile> bullets = new ArrayList<Projectile>();
 float playerX;
 float playerY;
 PImage background;
