@@ -12,13 +12,14 @@ class Projectile {
     projectileDamage = 10;
   }
 
-  void move(PVector enemyPosition) {
+  void move(Enemy enemy) {
 
     position.add(velocity);
-    float distance = enemyPosition.x - position.x;
+    float distance = enemy.position.x - position.x;
 
     if (distance <= 20 && distance >= -20) {
       bulletAlive = false;
+      enemy.skeletonHealth = enemy.skeletonHealth - projectileDamage;
     }
   }
 
